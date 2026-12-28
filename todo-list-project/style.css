@@ -1,0 +1,273 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap");
+
+:root {
+  --purple: #8c57c9;
+  --pink: #ed83b6;
+  --peach: #ffb99e;
+  --ink: #50365f;
+  --muted: #947e9e;
+  --border: #f1ddea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 15%, #ffd9ce 0, transparent 33%), radial-gradient(circle at 90% 85%, #f6c8e4 0, transparent 38%), linear-gradient(135deg, #f6eaff, #fff4f0);
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app {
+  width: min(100%, 740px);
+  background: #fffafef2;
+  border: 1px solid #fff;
+  border-radius: 28px;
+  box-shadow: 0 22px 65px #8d4f9a25;
+  padding: 34px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(110deg, #f0d9ff, #ffe0dc);
+  color: #8654ad;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 31px;
+  margin: 15px 0 8px;
+  color: #8048a7;
+}
+
+header p,
+footer {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.entry {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  font: inherit;
+}
+
+#taskInput {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #e9d2e9;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+#taskInput:focus {
+  border-color: #ba80da;
+  box-shadow: 0 0 0 4px #ba80da25;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 17px;
+  transition: background .2s, transform .2s;
+}
+
+button:focus-visible {
+  outline: 3px solid #ad6bd3;
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+#addBtn {
+  background: linear-gradient(120deg, #9659cc, #e57bad);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 5px 14px #cf76b245;
+}
+
+#addBtn:disabled {
+  background: #d8cadb;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.panel {
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+#count {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 7px;
+}
+
+.filters {
+  display: flex;
+  background: #f9eaf6;
+  padding: 5px;
+  border-radius: 13px;
+  gap: 3px;
+}
+
+.filters button {
+  background: transparent;
+  font-size: 12px;
+  color: #875f94;
+  padding: 9px 13px;
+}
+
+.filters .selected {
+  background: #fff;
+  color: #8e4eb7;
+  box-shadow: 0 3px 10px #af7aaf25;
+  font-weight: 700;
+}
+
+ul {
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  margin: 10px 0;
+  border: 1px solid #f2dce9;
+  background: linear-gradient(110deg, #fff, #fff7fa);
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+  transition: background .2s;
+}
+
+li.done {
+  background: #faf3fa;
+}
+
+li .task-text {
+  flex: 1;
+  cursor: pointer;
+}
+
+li.done .task-text {
+  text-decoration: line-through;
+  color: #ab9bab;
+}
+
+.check {
+  width: 21px;
+  height: 21px;
+  accent-color: #a35fc6;
+  cursor: pointer;
+}
+
+.delete {
+  background: #ffebe4;
+  color: #b9546c;
+  padding: 8px 13px;
+}
+
+.delete:hover {
+  background: #ffd7ca;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #ac90aa;
+}
+
+.empty[hidden] {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  margin-top: 26px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .app {
+    padding: 21px;
+    border-radius: 21px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .row {
+    align-items: flex-start;
+  }
+
+  .filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filters button {
+    flex: 1;
+    padding: 9px 7px;
+  }
+
+  .entry {
+    gap: 7px;
+  }
+
+  #addBtn {
+    padding: 10px 12px;
+  }
+}
